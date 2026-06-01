@@ -1,0 +1,46 @@
+{
+  "name": "safrni-utils",
+  "version": "0.1.0",
+  "description": "Shared TypeScript utilities extracted from the Safrni ride-booking platform.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "prepublishOnly": "pnpm clean && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "keywords": [
+    "safrni",
+    "typescript",
+    "utilities",
+    "open-source"
+  ],
+  "author": "smartitechs2015",
+  "license": "MIT",
+  "sideEffects": false,
+  "packageManager": "pnpm@10.12.1",
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

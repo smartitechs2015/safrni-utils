@@ -1,0 +1,6 @@
+src/
+.github/
+biome.json
+vitest.config.ts
+tsconfig*.json
+*.log
